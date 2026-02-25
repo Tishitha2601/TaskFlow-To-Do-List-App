@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TaskFlow Pro</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <h2 class="logo">TaskFlow</h2>
+
+        <nav>
+            <button class="sidebar-btn active" data-section="dashboard">Dashboard</button>
+            <button class="sidebar-btn" data-section="today">Today</button>
+            <button class="sidebar-btn" data-section="overdue">Overdue</button>
+            <button class="sidebar-btn" data-section="high">High Priority</button>
+            <button class="sidebar-btn" data-section="completed">Completed</button>
+            <button class="sidebar-btn" data-section="notes">Notes</button>
+        </nav>
+
+        <div class="sidebar-actions">
+            <button id="addTaskBtn" class="primary-btn">+ Add Task</button>
+            <button id="clearTasks" class="primary-btn clear-btn">Clear All Completed</button>
+            <button id="exportTasks" class="primary-btn">Export Tasks</button>
+        </div>
+    </aside>
+
+    <!-- Main -->
+    <main class="main">
+
+        <!-- Top Bar -->
+        <div class="topbar">
+            <h1>Dashboard</h1>
+            <input type="text" id="searchTask" placeholder="Search tasks...">
+        </div>
+
+        <!-- Stats -->
+        <div class="stats">
+            <div class="stat-card">
+                <h3 id="totalCount">0</h3>
+                <p>Total</p>
+            </div>
+            <div class="stat-card">
+                <h3 id="progressCount">0</h3>
+                <p>In Progress</p>
+            </div>
+            <div class="stat-card">
+                <h3 id="doneCount">0</h3>
+                <p>Completed</p>
+            </div>
+            <div class="stat-card">
+                <h3 id="overdueCount">0</h3>
+                <p>Overdue</p>
+            </div>
+        </div>
+
+        <!-- Kanban Columns -->
+        <div class="kanban">
+            <div class="column" data-status="todo">
+                <h2>To Do</h2>
+                <div class="task-list"></div>
+            </div>
+            <div class="column" data-status="progress">
+                <h2>In Progress</h2>
+                <div class="task-list"></div>
+            </div>
+            <div class="column" data-status="done">
+                <h2>Completed</h2>
+                <div class="task-list"></div>
+            </div>
+        </div>
+
+    </main>
+</div>
+
+<!-- Task Modal -->
+<div class="modal" id="taskModal">
+    <div class="modal-content">
+        <h2 id="modalTitle">Add Task</h2>
+        <input type="text" id="taskTitle" placeholder="Task title">
+        <textarea id="taskNotes" placeholder="Notes (optional)"></textarea>
+        <input type="date" id="taskDate">
+        <select id="taskPriority">
+            <option value="High">High Priority</option>
+            <option value="Medium">Medium Priority</option>
+            <option value="Low">Low Priority</option>
+        </select>
+        <input type="number" id="taskProgress" min="0" max="100" value="0">
+        <div class="modal-actions">
+            <button id="saveTask" class="primary-btn">Save</button>
+            <button id="closeModal" class="primary-btn cancel-btn">Cancel</button>
+        </div>
+    </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
